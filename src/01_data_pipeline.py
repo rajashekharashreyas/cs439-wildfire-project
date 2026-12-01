@@ -1,51 +1,36 @@
 import pandas as pd
-import numpy as np
+import os
 
-def load_and_clean_wildfires(filepath):
-    """
-    Loads the primary US Wildfire dataset, cleans missing/sentinel values,
-    and removes post-discovery leakage columns.
-    """
-    print("Loading primary wildfire dataset...")
-    df = pd.read_csv(filepath)
+def run_data_pipeline():
+    # Define file paths
+    raw_path = "data/raw/us_wildfires.csv"
+    processed_dir = "data/processed"
+    processed_path = os.path.join(processed_dir, "cleaned_wildfires.csv")
     
-    # 1. Recode sentinel weather values (-1 and 0) as NaN
-    weather_cols = ['DISCOVERY_DATE', 'CONT_DATE', 'FIRE_SIZE'] # Add your specific weather columns here
-    # Example for general numerical weather features:
-    df.replace({-1: np.nan, 0: np.nan}, inplace=True)
+    # Ensure the processed folder exists
+    os.makedirs(processed_dir, exist_ok=True)
     
-    # 2. Remove post-discovery tracking metrics to prevent data leakage
-    leakage_columns = ['CONT_DATE', 'CONT_TIME', 'FIRE_SIZE_CODE']
-    existing_leakage = [col for col in leakage_columns if col in df.columns]
-    df.drop(columns=existing_leakage, inplace=True)
+    print(f"Loading raw dataset from {raw_path}...")
+    # low_memory=False helps avoid warnings with mixed column types
+    df = pd.read_csv(raw_path, low_memory=False)
+    print(f"Initial dataset shape: {df.shape}")
     
-    print(f"Primary dataset cleaned. Shape: {df.shape}")
-    return df
-
-def merge_drought_and_census(wildfire_df, drought_filepath, census_filepath):
-    """
-    Merges weekly drought severity scores and US Census WUI/population data.
-    """
-    print("Merging secondary drought and census datasets...")
+    # Drop rows where critical target variables like FIRE_SIZE are missing
+    if 'FIRE_SIZE' in df.columns:
+        df = df.dropna(subset=['FIRE_SIZE'])
+        print(f"Shape after dropping missing fire sizes: {df.shape}")
     
-    # Example merge logic (adjust key columns based on your actual CSV headers):
-    # drought_df = pd.read_csv(drought_filepath)
-    # census_df = pd.read_csv(census_filepath)
-    
-    # merged_df = pd.merge(wildfire_df, drought_df, on=['STATE', 'WEEK'], how='left')
-    # merged_df = pd.merge(merged_df, census_df, on='FIPS_CODE', how='left')
-    
-    return wildfire_df
+    # Drop post-discovery columns to prevent data leakage during prediction
+    leakage_cols = ['CONT_DATE', 'CONT_TIME', 'FIRE_SIZE_CODE']
+    cols_to_drop = [col for col in leakage_cols if col in df.columns]
+    if cols_to_drop:
+        df.drop(columns=cols_to_drop, inplace=True)
+        print(f"Dropped leakage columns: {cols_to_drop}")
+        
+    # Save the cleaned dataset to the processed folder
+    print(f"Saving processed dataset to {processed_path}...")
+    df.to_csv(processed_path, index=False)
+    print("Data pipeline completed successfully!")
 
 if __name__ == "__main__":
-    # Update these paths to match your actual local file locations
-    RAW_DATA_PATH = "data/raw/us_wildfires.csv"
-    PROCESSED_OUTPUT_PATH = "data/processed/merged_wildfire_data.parquet"
-    
-    # Run pipeline steps
-    # df_wildfires = load_and_clean_wildfires(RAW_DATA_PATH)
-    # df_final = merge_drought_and_census(df_wildfires, "data/raw/drought.csv", "data/raw/census.csv")
-    
-    # Save processed output ready for modeling
-    # df_final.to_parquet(PROCESSED_OUTPUT_PATH)
-    print("Data pipeline script template ready.")
+    run_data_pipeline()
