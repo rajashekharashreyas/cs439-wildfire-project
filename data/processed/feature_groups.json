@@ -1,0 +1,253 @@
+{
+  "target": "log_burned_acres",
+  "target_original": "burned_acres",
+  "target_definition": "log_burned_acres = np.log1p(burned_acres)",
+  "id_column": "fire_id",
+  "dimensionality_reduction": {
+    "options": [
+      "none",
+      "pca",
+      "svd"
+    ],
+    "applied_to": "weather group only",
+    "default_n_components": 4
+  },
+  "tier1": {
+    "groups": {
+      "weather": [
+        "temp_pre_7",
+        "temp_pre_15",
+        "temp_pre_30",
+        "wind_pre_7",
+        "wind_pre_15",
+        "wind_pre_30",
+        "hum_pre_7",
+        "hum_pre_15",
+        "hum_pre_30",
+        "prec_pre_7",
+        "prec_pre_15",
+        "prec_pre_30"
+      ],
+      "continuous": [
+        "latitude",
+        "longitude",
+        "remoteness"
+      ],
+      "cyclical": [
+        "month_sin",
+        "month_cos"
+      ],
+      "categorical": [
+        "cause",
+        "state",
+        "vegetation_code"
+      ]
+    },
+    "features": [
+      "temp_pre_7",
+      "temp_pre_15",
+      "temp_pre_30",
+      "wind_pre_7",
+      "wind_pre_15",
+      "wind_pre_30",
+      "hum_pre_7",
+      "hum_pre_15",
+      "hum_pre_30",
+      "prec_pre_7",
+      "prec_pre_15",
+      "prec_pre_30",
+      "latitude",
+      "longitude",
+      "remoteness",
+      "month_sin",
+      "month_cos",
+      "cause",
+      "state",
+      "vegetation_code"
+    ],
+    "n_input_features": 20,
+    "description": "wildfire characteristics, location, season and pre-discovery weather"
+  },
+  "tier2": {
+    "groups": {
+      "weather": [
+        "temp_pre_7",
+        "temp_pre_15",
+        "temp_pre_30",
+        "wind_pre_7",
+        "wind_pre_15",
+        "wind_pre_30",
+        "hum_pre_7",
+        "hum_pre_15",
+        "hum_pre_30",
+        "prec_pre_7",
+        "prec_pre_15",
+        "prec_pre_30"
+      ],
+      "continuous": [
+        "latitude",
+        "longitude",
+        "remoteness",
+        "drought_d0_pct",
+        "drought_d1_pct",
+        "drought_d2_pct",
+        "drought_d3_pct",
+        "drought_d4_pct",
+        "drought_dsci"
+      ],
+      "cyclical": [
+        "month_sin",
+        "month_cos"
+      ],
+      "categorical": [
+        "cause",
+        "state",
+        "vegetation_code"
+      ]
+    },
+    "features": [
+      "temp_pre_7",
+      "temp_pre_15",
+      "temp_pre_30",
+      "wind_pre_7",
+      "wind_pre_15",
+      "wind_pre_30",
+      "hum_pre_7",
+      "hum_pre_15",
+      "hum_pre_30",
+      "prec_pre_7",
+      "prec_pre_15",
+      "prec_pre_30",
+      "latitude",
+      "longitude",
+      "remoteness",
+      "drought_d0_pct",
+      "drought_d1_pct",
+      "drought_d2_pct",
+      "drought_d3_pct",
+      "drought_d4_pct",
+      "drought_dsci",
+      "month_sin",
+      "month_cos",
+      "cause",
+      "state",
+      "vegetation_code"
+    ],
+    "n_input_features": 26,
+    "description": "tier 1 + US Drought Monitor state drought severity (last report published before discovery)"
+  },
+  "tier3": {
+    "groups": {
+      "weather": [
+        "temp_pre_7",
+        "temp_pre_15",
+        "temp_pre_30",
+        "wind_pre_7",
+        "wind_pre_15",
+        "wind_pre_30",
+        "hum_pre_7",
+        "hum_pre_15",
+        "hum_pre_30",
+        "prec_pre_7",
+        "prec_pre_15",
+        "prec_pre_30"
+      ],
+      "continuous": [
+        "latitude",
+        "longitude",
+        "remoteness",
+        "drought_d0_pct",
+        "drought_d1_pct",
+        "drought_d2_pct",
+        "drought_d3_pct",
+        "drought_d4_pct",
+        "drought_dsci",
+        "intermix_housing_units",
+        "interface_housing_units",
+        "total_wui_housing_units",
+        "total_housing_units",
+        "intermix_area_km2",
+        "interface_area_km2",
+        "total_wui_area_km2",
+        "total_area_km2",
+        "wui_housing_density",
+        "county_housing_density",
+        "pct_housing_in_wui",
+        "pct_area_wui"
+      ],
+      "cyclical": [
+        "month_sin",
+        "month_cos"
+      ],
+      "categorical": [
+        "cause",
+        "state",
+        "vegetation_code"
+      ]
+    },
+    "features": [
+      "temp_pre_7",
+      "temp_pre_15",
+      "temp_pre_30",
+      "wind_pre_7",
+      "wind_pre_15",
+      "wind_pre_30",
+      "hum_pre_7",
+      "hum_pre_15",
+      "hum_pre_30",
+      "prec_pre_7",
+      "prec_pre_15",
+      "prec_pre_30",
+      "latitude",
+      "longitude",
+      "remoteness",
+      "drought_d0_pct",
+      "drought_d1_pct",
+      "drought_d2_pct",
+      "drought_d3_pct",
+      "drought_d4_pct",
+      "drought_dsci",
+      "intermix_housing_units",
+      "interface_housing_units",
+      "total_wui_housing_units",
+      "total_housing_units",
+      "intermix_area_km2",
+      "interface_area_km2",
+      "total_wui_area_km2",
+      "total_area_km2",
+      "wui_housing_density",
+      "county_housing_density",
+      "pct_housing_in_wui",
+      "pct_area_wui",
+      "month_sin",
+      "month_cos",
+      "cause",
+      "state",
+      "vegetation_code"
+    ],
+    "n_input_features": 38,
+    "description": "tier 2 + county WUI housing and land-area features (no population data available)"
+  },
+  "excluded_columns": {
+    "burned_acres": "target (original scale, kept for evaluation)",
+    "log_burned_acres": "target (log1p scale)",
+    "fire_id": "identifier",
+    "fire_name": "free-text identifier, 47% missing",
+    "discovery_date": "raw date; represented by month_sin/month_cos",
+    "discovery_datetime": "raw timestamp, 48% missing",
+    "discovery_year": "not used, to avoid learning year-specific artefacts",
+    "discovery_month": "represented cyclically by month_sin/month_cos",
+    "weather_data_found": "data-availability flag (weather missingness is imputed)",
+    "weather_station_distance_m": "weather-data quality metadata, not a fire or weather attribute",
+    "county_fips": "high-cardinality join key; county is described by the WUI features",
+    "county_fips_state": "join metadata",
+    "county_name": "join metadata",
+    "county_match_method": "join metadata",
+    "county_state_mismatch": "join metadata",
+    "drought_map_date": "join metadata",
+    "drought_release_date": "join metadata",
+    "drought_report_age_days": "join metadata (always 3-9 days by construction)",
+    "wui_reference_year": "join metadata",
+    "in_primary_sample": "sample flag"
+  }
+}

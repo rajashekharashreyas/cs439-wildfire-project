@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Downloaded geographic reference files (re-downloaded by src/01_data_pipeline.py)
+data/external/

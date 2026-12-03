@@ -1,0 +1,788 @@
+{
+  "generated_by": "src/01_data_pipeline.py",
+  "wui_strategy": "decade",
+  "analysis_period": [
+    2000,
+    2015
+  ],
+  "wildfires": {
+    "original_shape": [
+      55367,
+      43
+    ],
+    "original_missing_pct": {
+      "fire_name": 53.198,
+      "cont_clean_date": 50.373,
+      "disc_date_final": 48.15,
+      "cont_date_final": 53.705,
+      "putout_time": 50.373
+    },
+    "weather_cleaning": {
+      "file_not_found_sentinel_-1": {
+        "rows": 14235,
+        "rule": "weather_file == 'File Not Found' -> all weather columns are -1 -> NaN"
+      },
+      "remaining_-1_values_in_found_rows": 0,
+      "pre_30": {
+        "empty_window_all_four_zero_rows": 2557,
+        "humidity_zero_outside_empty_window_set_missing": 1315,
+        "temperature_out_of_bounds": 1,
+        "humidity_out_of_bounds": 0,
+        "wind_out_of_bounds": 3,
+        "precipitation_out_of_bounds": 25
+      },
+      "pre_15": {
+        "empty_window_all_four_zero_rows": 3937,
+        "humidity_zero_outside_empty_window_set_missing": 1321,
+        "temperature_out_of_bounds": 2,
+        "humidity_out_of_bounds": 0,
+        "wind_out_of_bounds": 3,
+        "precipitation_out_of_bounds": 14
+      },
+      "pre_7": {
+        "empty_window_all_four_zero_rows": 4596,
+        "humidity_zero_outside_empty_window_set_missing": 1298,
+        "temperature_out_of_bounds": 3,
+        "humidity_out_of_bounds": 0,
+        "wind_out_of_bounds": 2,
+        "precipitation_out_of_bounds": 14
+      },
+      "bounds": {
+        "temperature_degC": [
+          -50.0,
+          45.0
+        ],
+        "humidity_pct": "(0, 100]",
+        "wind_max_source_units": 25.0,
+        "precipitation_max_mm": {
+          "pre_7": 1000.0,
+          "pre_15": 1500.0,
+          "pre_30": 2000.0
+        }
+      },
+      "kept_as_valid": "zero precipitation and zero wind outside an empty window"
+    },
+    "final_shape": [
+      55367,
+      27
+    ],
+    "target": {
+      "column": "burned_acres",
+      "units": "acres (FPA-FOD FIRE_SIZE; consistent with NWCG size-class bounds, e.g. class B = 0.26-9.9 acres)",
+      "min": 0.51,
+      "median": 4.0,
+      "max": 606945.0,
+      "note": "the source contains only class B and larger fires (>= 0.26 acres)"
+    },
+    "identifier": "fire_id (original row index 0..n-1, unique)",
+    "date_range": [
+      "1992-01-01",
+      "2015-12-31"
+    ],
+    "rows_removed_invalid": {
+      "bad_coordinates": 0,
+      "invalid_state": 0,
+      "missing_or_nonpositive_target": 0
+    },
+    "discovery_month_mismatches": 0,
+    "discovery_datetime_date_mismatches": 0,
+    "exact_duplicate_rows_excluding_id": 0,
+    "possible_duplicates_same_date_location_size_cause": 276,
+    "duplicate_handling": "exact duplicates would be dropped (none found); possible duplicates are kept because distinct reports can share these values",
+    "removed_columns": {
+      "fire_size_class": "target leakage: size class is a binned version of the target (fire_size)",
+      "fire_mag": "target leakage: one-to-one with fire_size_class (B=0.1 ... G=100)",
+      "cont_clean_date": "target leakage: containment date is only known after the fire",
+      "cont_date_final": "target leakage: containment date/time is only known after the fire",
+      "putout_time": "target leakage: time to containment is only known after the fire",
+      "Temp_cont": "target leakage: weather aggregated up to containment",
+      "Wind_cont": "target leakage: weather aggregated up to containment",
+      "Hum_cont": "target leakage: weather aggregated up to containment",
+      "Prec_cont": "target leakage: weather aggregated up to containment",
+      "Unnamed: 0.1": "duplicate of the row index already kept as fire_id",
+      "disc_date_pre": "redundant: always discovery date minus 30 days",
+      "disc_pre_year": "redundant: year of discovery date minus 30 days",
+      "disc_pre_month": "redundant: month of discovery date minus 30 days",
+      "wstation_usaf": "identifier of the matched weather station",
+      "wstation_wban": "identifier of the matched weather station",
+      "weather_file": "file name of the weather record (kept only as a weather_data_found flag)",
+      "wstation_byear": "station metadata, not a fire characteristic",
+      "wstation_eyear": "station metadata that can postdate the fire (end of station record)"
+    },
+    "final_missing_pct": {
+      "fire_name": 53.198,
+      "discovery_datetime": 48.15,
+      "temp_pre_30": 30.33,
+      "temp_pre_15": 32.825,
+      "temp_pre_7": 34.017,
+      "wind_pre_30": 30.334,
+      "wind_pre_15": 32.826,
+      "wind_pre_7": 34.015,
+      "hum_pre_30": 32.704,
+      "hum_pre_15": 35.207,
+      "hum_pre_7": 36.356,
+      "prec_pre_30": 30.374,
+      "prec_pre_15": 32.846,
+      "prec_pre_7": 34.037
+    },
+    "final_shape_with_county": [
+      55367,
+      31
+    ]
+  },
+  "drought": {
+    "original_shape": [
+      43420,
+      11
+    ],
+    "original_missing_pct": {},
+    "final_shape": [
+      43420,
+      12
+    ],
+    "statistic_format": "cumulative percent of state area (StatisticFormatID=1): D0 includes D1-D4, so DSCI = D0+D1+D2+D3+D4",
+    "states": [
+      "AK",
+      "AL",
+      "AR",
+      "AZ",
+      "CA",
+      "CO",
+      "CT",
+      "DC",
+      "DE",
+      "FL",
+      "GA",
+      "HI",
+      "IA",
+      "ID",
+      "IL",
+      "IN",
+      "KS",
+      "KY",
+      "LA",
+      "MA",
+      "MD",
+      "ME",
+      "MI",
+      "MN",
+      "MO",
+      "MS",
+      "MT",
+      "NC",
+      "ND",
+      "NE",
+      "NH",
+      "NJ",
+      "NM",
+      "NV",
+      "NY",
+      "OH",
+      "OK",
+      "OR",
+      "PA",
+      "PR",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "TX",
+      "UT",
+      "VA",
+      "VT",
+      "WA",
+      "WI",
+      "WV",
+      "WY"
+    ],
+    "n_states": 52,
+    "map_date_range": [
+      "2000-01-04",
+      "2015-12-29"
+    ],
+    "weeks_per_state": {
+      "min": 835,
+      "max": 835
+    },
+    "map_dates_not_tuesday": 0,
+    "publication_rule": "maps are valid as of Tuesday (MapDate) and published 2 days later on Thursday (release_date); joins use release_date",
+    "invalid_state_rows": 0,
+    "out_of_range_rows": 0,
+    "max_abs_none_plus_d0_minus_100": 0.010000000000005116,
+    "cumulative_order_violations_fixed": [
+      {
+        "state": "HI",
+        "map_date": "2000-05-30",
+        "drought_d0_pct": 71.53,
+        "drought_d1_pct": 71.63,
+        "drought_d2_pct": 22.19,
+        "drought_d3_pct": 0.0,
+        "drought_d4_pct": 0.0
+      },
+      {
+        "state": "HI",
+        "map_date": "2000-05-16",
+        "drought_d0_pct": 71.53,
+        "drought_d1_pct": 71.62,
+        "drought_d2_pct": 21.92,
+        "drought_d3_pct": 0.0,
+        "drought_d4_pct": 0.0
+      }
+    ],
+    "duplicate_state_date_rows": 0,
+    "final_missing_pct": {}
+  },
+  "wui": {
+    "sheets": [
+      "INTRO",
+      "AREA (KM)",
+      "HOUSING",
+      "AREA%",
+      "HOUSING%"
+    ],
+    "sheets_used": [
+      "HOUSING",
+      "AREA (KM)"
+    ],
+    "sheets_used_for_validation": [
+      "AREA%",
+      "HOUSING%"
+    ],
+    "n_counties": 3108,
+    "reference_years": [
+      1990,
+      2000,
+      2010,
+      2020
+    ],
+    "final_shape": [
+      12432,
+      18
+    ],
+    "states_covered": 49,
+    "coverage_note": "contiguous US plus DC only; no Alaska, Hawaii or Puerto Rico",
+    "fips_vintage_note": "2020 county definitions (e.g. 46102 Oglala Lakota, 08014 Broomfield)",
+    "area_units": "km^2 (sheet 'AREA (KM)'; WUI + non-WUI area reproduces county land area)",
+    "density_units": "housing units per km^2",
+    "max_abs_error_intermix_plus_interface_vs_total": {
+      "housing": 0.0,
+      "area_km2": 4.547473508864641e-13
+    },
+    "max_abs_error_vs_workbook_shares": {
+      "area_share": 1.3877787807814457e-17,
+      "housing_share": 1.1102230246251565e-16
+    },
+    "zero_denominators_set_to_nan": {
+      "wui_area_km2_zero": 70,
+      "total_housing_zero": 0
+    },
+    "population_features": "not available in the workbook; none created",
+    "duplicate_fips_year_rows": 0,
+    "final_missing_pct": {
+      "wui_housing_density": 0.563
+    }
+  },
+  "county_assignment": {
+    "method": "GeoPandas point-in-polygon join of fire coordinates (NAD83) to Census 2020 cartographic county boundaries (1:500k); fallback to nearest county in the same state within 5000 m",
+    "boundary_file": "https://www2.census.gov/geo/tiger/GENZ2020/shp/cb_2020_us_county_500k.zip",
+    "fires": 55367,
+    "matched_within_polygon": 55348,
+    "matched_nearest_fallback": 19,
+    "unmatched": 0,
+    "unmatched_by_state": {},
+    "points_in_multiple_polygons": 0,
+    "county_state_differs_from_reported_state": 41,
+    "state_mismatch_handling": "kept; drought joins use the reported state and WUI joins use the county containing the coordinates"
+  },
+  "integration": {
+    "period": {
+      "fires_all_years": 55367,
+      "fires_2000_2015": 38901,
+      "fires_removed_outside_period": 16466
+    },
+    "drought_merge": {
+      "join": "pandas merge_asof by state, direction=backward on release_date (MapDate + 2 days), strictly earlier than the discovery date",
+      "matched": 38867,
+      "unmatched": 34,
+      "match_rate_pct": 99.913,
+      "unmatched_reasons": {
+        "no report published yet (fires 2000-01-01 to 2000-01-06)": 34,
+        "state not in drought data": 0
+      },
+      "report_age_days": {
+        "count": 38867.0,
+        "mean": 5.94,
+        "std": 1.98,
+        "min": 3.0,
+        "25%": 4.0,
+        "50%": 6.0,
+        "75%": 8.0,
+        "max": 9.0
+      }
+    },
+    "wui_merge": {
+      "join": "county_fips + wui_reference_year, many-to-one",
+      "strategy": "decade",
+      "reference_year_counts": {
+        "2000": 25625,
+        "2010": 13276
+      },
+      "matched": 37260,
+      "unmatched": 1641,
+      "match_rate_pct": 95.782,
+      "unmatched_no_county": 0,
+      "unmatched_county_not_in_workbook": 1641,
+      "unmatched_by_state": {
+        "AK": 778,
+        "PR": 766,
+        "HI": 97
+      },
+      "county_fips_not_in_workbook": [
+        "02020",
+        "02050",
+        "02060",
+        "02066",
+        "02068",
+        "02070",
+        "02090",
+        "02110",
+        "02122",
+        "02130",
+        "02150",
+        "02158",
+        "02164",
+        "02170",
+        "02180",
+        "02185",
+        "02188",
+        "02240",
+        "02290",
+        "15001",
+        "15003",
+        "15007",
+        "15009",
+        "72001",
+        "72003",
+        "72005",
+        "72009",
+        "72011",
+        "72013",
+        "72015",
+        "72017",
+        "72019",
+        "72023",
+        "72027",
+        "72029",
+        "72035",
+        "72037",
+        "72039",
+        "72041",
+        "72043",
+        "72047",
+        "72049",
+        "72053",
+        "72054",
+        "72055",
+        "72057",
+        "72059",
+        "72063",
+        "72065",
+        "72067",
+        "72069",
+        "72071",
+        "72073",
+        "72075",
+        "72077",
+        "72079",
+        "72081",
+        "72083",
+        "72085",
+        "72087",
+        "72089",
+        "72091",
+        "72093",
+        "72095",
+        "72097",
+        "72099",
+        "72101",
+        "72103",
+        "72105",
+        "72107",
+        "72109",
+        "72111",
+        "72113",
+        "72115",
+        "72117",
+        "72119",
+        "72121",
+        "72123",
+        "72125",
+        "72129",
+        "72131",
+        "72133",
+        "72135",
+        "72137",
+        "72141",
+        "72143",
+        "72145",
+        "72147",
+        "72149",
+        "72151",
+        "72153"
+      ]
+    },
+    "primary_sample": {
+      "rule": "fires discovered 2000-2015 with a prior drought report and a WUI county match (i.e. contiguous US + DC); other rows are kept in the merged file with in_primary_sample = False for auditing",
+      "rows": 37226,
+      "excluded": 1675,
+      "excluded_by_state": {
+        "AK": 778,
+        "PR": 766,
+        "HI": 97,
+        "TX": 6,
+        "LA": 5,
+        "OK": 5,
+        "FL": 3,
+        "NC": 3,
+        "SC": 3,
+        "AL": 2,
+        "GA": 2,
+        "MO": 1,
+        "MS": 1,
+        "TN": 1,
+        "SD": 1,
+        "AR": 1
+      },
+      "states_in_sample": 48
+    },
+    "geographic_coverage": {
+      "wildfires": "50 states except DC, plus Puerto Rico",
+      "drought": "50 states + DC + PR",
+      "wui": "contiguous US + DC"
+    },
+    "missing_pct_primary_sample": {
+      "fire_name": 46.97,
+      "discovery_datetime": 47.676,
+      "temp_pre_30": 23.588,
+      "temp_pre_15": 26.471,
+      "temp_pre_7": 27.774,
+      "wind_pre_30": 23.591,
+      "wind_pre_15": 26.473,
+      "wind_pre_7": 27.774,
+      "hum_pre_30": 26.248,
+      "hum_pre_15": 29.154,
+      "hum_pre_7": 30.43,
+      "prec_pre_30": 23.596,
+      "prec_pre_15": 26.471,
+      "prec_pre_7": 27.776,
+      "wui_housing_density": 0.051
+    }
+  },
+  "leakage_prevention": {
+    "removed_from_data": {
+      "fire_size_class": "target leakage: size class is a binned version of the target (fire_size)",
+      "fire_mag": "target leakage: one-to-one with fire_size_class (B=0.1 ... G=100)",
+      "cont_clean_date": "target leakage: containment date is only known after the fire",
+      "cont_date_final": "target leakage: containment date/time is only known after the fire",
+      "putout_time": "target leakage: time to containment is only known after the fire",
+      "Temp_cont": "target leakage: weather aggregated up to containment",
+      "Wind_cont": "target leakage: weather aggregated up to containment",
+      "Hum_cont": "target leakage: weather aggregated up to containment",
+      "Prec_cont": "target leakage: weather aggregated up to containment"
+    },
+    "drought": "only reports published strictly before the discovery date are attached",
+    "wui": "2020 snapshot never used; snapshot chosen by discovery year (strategy 'decade')",
+    "targets": "burned_acres and log_burned_acres are excluded from every feature list (see 02_preprocessing.py)"
+  },
+  "preprocessing": {
+    "generated_by": "src/02_preprocessing.py",
+    "primary_sample_rows": 37226,
+    "n_train": 29780,
+    "n_test": 7446,
+    "split": "random 80/20, random_state=42, by fire_id; same rows for all tiers",
+    "target": "log_burned_acres = log1p(burned_acres); burned_acres kept for evaluation",
+    "target_summary_train": {
+      "count": 29780.0,
+      "mean": 1834.473,
+      "std": 13014.468,
+      "min": 0.51,
+      "25%": 1.03,
+      "50%": 3.6,
+      "75%": 20.0,
+      "max": 558198.3
+    },
+    "feature_tiers": {
+      "tier1": {
+        "n_input_features": 20,
+        "features": [
+          "temp_pre_7",
+          "temp_pre_15",
+          "temp_pre_30",
+          "wind_pre_7",
+          "wind_pre_15",
+          "wind_pre_30",
+          "hum_pre_7",
+          "hum_pre_15",
+          "hum_pre_30",
+          "prec_pre_7",
+          "prec_pre_15",
+          "prec_pre_30",
+          "latitude",
+          "longitude",
+          "remoteness",
+          "month_sin",
+          "month_cos",
+          "cause",
+          "state",
+          "vegetation_code"
+        ]
+      },
+      "tier2": {
+        "n_input_features": 26,
+        "features": [
+          "temp_pre_7",
+          "temp_pre_15",
+          "temp_pre_30",
+          "wind_pre_7",
+          "wind_pre_15",
+          "wind_pre_30",
+          "hum_pre_7",
+          "hum_pre_15",
+          "hum_pre_30",
+          "prec_pre_7",
+          "prec_pre_15",
+          "prec_pre_30",
+          "latitude",
+          "longitude",
+          "remoteness",
+          "drought_d0_pct",
+          "drought_d1_pct",
+          "drought_d2_pct",
+          "drought_d3_pct",
+          "drought_d4_pct",
+          "drought_dsci",
+          "month_sin",
+          "month_cos",
+          "cause",
+          "state",
+          "vegetation_code"
+        ]
+      },
+      "tier3": {
+        "n_input_features": 38,
+        "features": [
+          "temp_pre_7",
+          "temp_pre_15",
+          "temp_pre_30",
+          "wind_pre_7",
+          "wind_pre_15",
+          "wind_pre_30",
+          "hum_pre_7",
+          "hum_pre_15",
+          "hum_pre_30",
+          "prec_pre_7",
+          "prec_pre_15",
+          "prec_pre_30",
+          "latitude",
+          "longitude",
+          "remoteness",
+          "drought_d0_pct",
+          "drought_d1_pct",
+          "drought_d2_pct",
+          "drought_d3_pct",
+          "drought_d4_pct",
+          "drought_dsci",
+          "intermix_housing_units",
+          "interface_housing_units",
+          "total_wui_housing_units",
+          "total_housing_units",
+          "intermix_area_km2",
+          "interface_area_km2",
+          "total_wui_area_km2",
+          "total_area_km2",
+          "wui_housing_density",
+          "county_housing_density",
+          "pct_housing_in_wui",
+          "pct_area_wui",
+          "month_sin",
+          "month_cos",
+          "cause",
+          "state",
+          "vegetation_code"
+        ]
+      }
+    },
+    "transformations": {
+      "weather": "median impute -> StandardScaler -> none | PCA | TruncatedSVD",
+      "continuous": "median impute -> StandardScaler",
+      "cyclical": "month_sin, month_cos (median impute safeguard, no scaling)",
+      "categorical": "constant 'Missing' impute -> OneHotEncoder(handle_unknown='ignore')",
+      "fit_on": "training rows only; build_preprocessor() returns an unfitted transformer for reuse inside CV folds"
+    },
+    "output_feature_counts": {
+      "tier1_none": {
+        "n_output_features": 85
+      },
+      "tier1_pca": {
+        "n_output_features": 77
+      },
+      "tier1_svd": {
+        "n_output_features": 77
+      },
+      "tier2_none": {
+        "n_output_features": 91
+      },
+      "tier2_pca": {
+        "n_output_features": 83
+      },
+      "tier2_svd": {
+        "n_output_features": 83
+      },
+      "tier3_none": {
+        "n_output_features": 103
+      },
+      "tier3_pca": {
+        "n_output_features": 95
+      },
+      "tier3_svd": {
+        "n_output_features": 95
+      }
+    },
+    "weather_explained_variance": {
+      "pca_ratio": [
+        0.32381,
+        0.27357,
+        0.1978,
+        0.121,
+        0.03136,
+        0.01342,
+        0.01238,
+        0.0102,
+        0.00673,
+        0.00453,
+        0.0033,
+        0.0019
+      ],
+      "svd_ratio": [
+        0.32381,
+        0.27357,
+        0.1978,
+        0.121,
+        0.03136,
+        0.01342,
+        0.01238,
+        0.0102,
+        0.00673,
+        0.00453,
+        0.0033
+      ],
+      "pca_cumulative": [
+        0.3238,
+        0.5974,
+        0.7952,
+        0.9162,
+        0.9475,
+        0.961,
+        0.9733,
+        0.9835,
+        0.9903,
+        0.9948,
+        0.9981,
+        1.0
+      ],
+      "pca_components_for_80pct": 4,
+      "pca_components_for_90pct": 4,
+      "pca_loadings_first4": {
+        "PC1": {
+          "temp_pre_7": -0.322,
+          "temp_pre_15": -0.322,
+          "temp_pre_30": -0.307,
+          "wind_pre_7": -0.134,
+          "wind_pre_15": -0.141,
+          "wind_pre_30": -0.151,
+          "hum_pre_7": 0.412,
+          "hum_pre_15": 0.43,
+          "hum_pre_30": 0.425,
+          "prec_pre_7": 0.162,
+          "prec_pre_15": 0.194,
+          "prec_pre_30": 0.198
+        },
+        "PC2": {
+          "temp_pre_7": -0.308,
+          "temp_pre_15": -0.32,
+          "temp_pre_30": -0.327,
+          "wind_pre_7": 0.459,
+          "wind_pre_15": 0.474,
+          "wind_pre_30": 0.459,
+          "hum_pre_7": -0.118,
+          "hum_pre_15": -0.112,
+          "hum_pre_30": -0.1,
+          "prec_pre_7": 0.067,
+          "prec_pre_15": 0.067,
+          "prec_pre_30": 0.057
+        },
+        "PC3": {
+          "temp_pre_7": 0.222,
+          "temp_pre_15": 0.23,
+          "temp_pre_30": 0.231,
+          "wind_pre_7": 0.076,
+          "wind_pre_15": 0.076,
+          "wind_pre_30": 0.079,
+          "hum_pre_7": -0.014,
+          "hum_pre_15": -0.032,
+          "hum_pre_30": -0.05,
+          "prec_pre_7": 0.51,
+          "prec_pre_15": 0.547,
+          "prec_pre_30": 0.514
+        },
+        "PC4": {
+          "temp_pre_7": 0.29,
+          "temp_pre_15": 0.287,
+          "temp_pre_30": 0.268,
+          "wind_pre_7": 0.305,
+          "wind_pre_15": 0.304,
+          "wind_pre_30": 0.298,
+          "hum_pre_7": 0.386,
+          "hum_pre_15": 0.379,
+          "hum_pre_30": 0.363,
+          "prec_pre_7": -0.158,
+          "prec_pre_15": -0.151,
+          "prec_pre_30": -0.123
+        }
+      },
+      "note": "data are standardized (centered) before SVD, so truncated SVD and PCA give nearly identical components here",
+      "figure": "results/figures/weather_explained_variance.png"
+    },
+    "train_missing_pct_before_imputation": {
+      "temp_pre_7": 27.804,
+      "temp_pre_15": 26.521,
+      "temp_pre_30": 23.657,
+      "wind_pre_7": 27.804,
+      "wind_pre_15": 26.525,
+      "wind_pre_30": 23.66,
+      "hum_pre_7": 30.487,
+      "hum_pre_15": 29.238,
+      "hum_pre_30": 26.33,
+      "prec_pre_7": 27.807,
+      "prec_pre_15": 26.521,
+      "prec_pre_30": 23.66,
+      "wui_housing_density": 0.057
+    },
+    "validation_checks": {
+      "train_test_disjoint": true,
+      "train_test_cover_sample": true,
+      "fire_id_unique": true,
+      "tier1_no_leakage_or_target": true,
+      "tier1_columns_exist": true,
+      "tier1_no_excluded_columns": true,
+      "tier2_no_leakage_or_target": true,
+      "tier2_columns_exist": true,
+      "tier2_no_excluded_columns": true,
+      "tier3_no_leakage_or_target": true,
+      "tier3_columns_exist": true,
+      "tier3_no_excluded_columns": true,
+      "tiers_nested": true,
+      "target_finite": true
+    }
+  }
+}
