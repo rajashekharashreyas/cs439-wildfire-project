@@ -224,3 +224,6 @@ __marimo__/
 
 # Downloaded geographic reference files (re-downloaded by src/01_data_pipeline.py)
 data/external/
+
+# Fitted model files written by src/03_train_models.py (large; recreated by re-running it)
+results/models/
