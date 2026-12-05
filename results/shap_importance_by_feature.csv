@@ -1,0 +1,39 @@
+feature,mean_abs_shap,layer
+longitude,1.00554,"Location, cause, vegetation, season"
+remoteness,0.59803,"Location, cause, vegetation, season"
+cause,0.33256,"Location, cause, vegetation, season"
+state,0.17273,"Location, cause, vegetation, season"
+pct_area_wui,0.09192,WUI housing (tier 3)
+latitude,0.07141,"Location, cause, vegetation, season"
+county_housing_density,0.06381,WUI housing (tier 3)
+month_sin,0.05261,"Location, cause, vegetation, season"
+total_area_km2,0.04747,WUI housing (tier 3)
+hum_pre_7,0.04653,Weather (7/15/30-day)
+vegetation_code,0.04287,"Location, cause, vegetation, season"
+wui_housing_density,0.0305,WUI housing (tier 3)
+interface_housing_units,0.02891,WUI housing (tier 3)
+temp_pre_30,0.02672,Weather (7/15/30-day)
+temp_pre_7,0.02485,Weather (7/15/30-day)
+intermix_housing_units,0.02316,WUI housing (tier 3)
+total_housing_units,0.01866,WUI housing (tier 3)
+interface_area_km2,0.01692,WUI housing (tier 3)
+hum_pre_15,0.01658,Weather (7/15/30-day)
+intermix_area_km2,0.01626,WUI housing (tier 3)
+temp_pre_15,0.01543,Weather (7/15/30-day)
+wind_pre_15,0.0154,Weather (7/15/30-day)
+wind_pre_30,0.01519,Weather (7/15/30-day)
+drought_d2_pct,0.01457,Drought (tier 2)
+pct_housing_in_wui,0.0144,WUI housing (tier 3)
+drought_d0_pct,0.01425,Drought (tier 2)
+hum_pre_30,0.01273,Weather (7/15/30-day)
+wind_pre_7,0.0125,Weather (7/15/30-day)
+drought_d4_pct,0.01159,Drought (tier 2)
+prec_pre_30,0.01082,Weather (7/15/30-day)
+drought_d3_pct,0.01051,Drought (tier 2)
+drought_d1_pct,0.0104,Drought (tier 2)
+drought_dsci,0.01002,Drought (tier 2)
+total_wui_housing_units,0.00905,WUI housing (tier 3)
+total_wui_area_km2,0.00823,WUI housing (tier 3)
+month_cos,0.00801,"Location, cause, vegetation, season"
+prec_pre_15,0.00735,Weather (7/15/30-day)
+prec_pre_7,0.00382,Weather (7/15/30-day)

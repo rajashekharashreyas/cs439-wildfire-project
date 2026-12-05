@@ -1,0 +1,11 @@
+{
+  "model": "xgboost",
+  "definition": "exposure = burned_acres x 0.00404686 km2/acre x county housing units per km2",
+  "n_test_fires": 7446,
+  "spearman_pred_vs_true_exposure": 0.7091991211584424,
+  "spearman_density_only_vs_true_exposure": 0.3263945338918918,
+  "top_decile_capture_using_predicted_size": 0.7782258064516129,
+  "top_decile_capture_using_density_only": 0.12365591397849462,
+  "top_decile_capture_random_expectation": 0.1,
+  "caveat": "County-average housing density, not housing inside the actual fire perimeter."
+}

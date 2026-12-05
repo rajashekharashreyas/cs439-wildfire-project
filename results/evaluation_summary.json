@@ -1,0 +1,121 @@
+{
+  "chosen_model": "xgboost",
+  "chosen_by": "lowest internal cross-validated RMSE on tier 3 (not the test set)",
+  "test_metrics_by_tier": {
+    "1": {
+      "test_rmse_log": 1.3177,
+      "test_mae_log": 0.9676,
+      "test_r2_log": 0.7303,
+      "test_rmse_acres": 11655.0164,
+      "test_mae_acres": 1380.9936
+    },
+    "2": {
+      "test_rmse_log": 1.3194,
+      "test_mae_log": 0.9684,
+      "test_r2_log": 0.7296,
+      "test_rmse_acres": 11618.4654,
+      "test_mae_acres": 1371.0051
+    },
+    "3": {
+      "test_rmse_log": 1.3168,
+      "test_mae_log": 0.9645,
+      "test_r2_log": 0.7306,
+      "test_rmse_acres": 11679.0013,
+      "test_mae_acres": 1372.9417
+    }
+  },
+  "mean_baseline_test_rmse_log": {
+    "1": 2.5372,
+    "2": 2.5372,
+    "3": 2.5372
+  },
+  "ablation_bootstrap": [
+    {
+      "model": "xgboost",
+      "from_tier": 1,
+      "to_tier": 2,
+      "rmse_from": 1.31767,
+      "rmse_to": 1.31937,
+      "delta_rmse": 0.0017,
+      "ci95_low": -0.00241,
+      "ci95_high": 0.00568,
+      "ci_excludes_zero": false,
+      "n_test": 7446
+    },
+    {
+      "model": "xgboost",
+      "from_tier": 2,
+      "to_tier": 3,
+      "rmse_from": 1.31937,
+      "rmse_to": 1.31679,
+      "delta_rmse": -0.00258,
+      "ci95_low": -0.00949,
+      "ci95_high": 0.00404,
+      "ci_excludes_zero": false,
+      "n_test": 7446
+    }
+  ],
+  "shap": {
+    "model_file": "tier3_xgboost_none.joblib",
+    "by_layer": {
+      "Drought (tier 2)": 0.07134000211954117,
+      "Weather (7/15/30-day)": 0.2079399973154068,
+      "WUI housing (tier 3)": 0.3693099915981293,
+      "Location, cause, vegetation, season": 2.2837700843811035
+    },
+    "top_features": [
+      {
+        "feature": "longitude",
+        "mean_abs_shap": 1.0055400133132935
+      },
+      {
+        "feature": "remoteness",
+        "mean_abs_shap": 0.5980299711227417
+      },
+      {
+        "feature": "cause",
+        "mean_abs_shap": 0.3325600028038025
+      },
+      {
+        "feature": "state",
+        "mean_abs_shap": 0.1727299988269806
+      },
+      {
+        "feature": "pct_area_wui",
+        "mean_abs_shap": 0.09192000329494476
+      },
+      {
+        "feature": "latitude",
+        "mean_abs_shap": 0.07141000032424927
+      },
+      {
+        "feature": "county_housing_density",
+        "mean_abs_shap": 0.06380999833345413
+      },
+      {
+        "feature": "month_sin",
+        "mean_abs_shap": 0.05260999873280525
+      },
+      {
+        "feature": "total_area_km2",
+        "mean_abs_shap": 0.04746999964118004
+      },
+      {
+        "feature": "hum_pre_7",
+        "mean_abs_shap": 0.04653000086545944
+      }
+    ]
+  },
+  "risk_exposure": {
+    "model": "xgboost",
+    "definition": "exposure = burned_acres x 0.00404686 km2/acre x county housing units per km2",
+    "n_test_fires": 7446,
+    "spearman_pred_vs_true_exposure": 0.7091991211584424,
+    "spearman_density_only_vs_true_exposure": 0.3263945338918918,
+    "top_decile_capture_using_predicted_size": 0.7782258064516129,
+    "top_decile_capture_using_density_only": 0.12365591397849462,
+    "top_decile_capture_random_expectation": 0.1,
+    "caveat": "County-average housing density, not housing inside the actual fire perimeter."
+  },
+  "pca_vs_none_linear_models_saved": true
+}
