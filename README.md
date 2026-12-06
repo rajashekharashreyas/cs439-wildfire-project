@@ -17,7 +17,7 @@ This project uses supervised machine learning regression to predict wildfire bur
 A Census 2020 county boundary file (`cb_2020_us_county_500k.zip`) is used only as a geographic lookup to place each fire in a county. It is not a predictive dataset. The pipeline downloads it to `data/external/` on first run.
 
 ## Repository Structure
-- `data/raw/` — Original datasets (never modified). **Not stored in GitHub because of file size; see [Getting the raw data](#getting-the-raw-data).**
+- `data/raw/` — Original datasets (never modified).
 - `data/external/` — Downloaded county boundary lookup (git-ignored).
 - `data/processed/` — Cleaned, merged and split data produced by the pipeline.
 - `notebooks/` — Jupyter notebooks used for Exploratory Data Analysis (EDA) and early prototyping.
