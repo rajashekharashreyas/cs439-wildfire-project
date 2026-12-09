@@ -1,4 +1,5 @@
-# Data pipeline and preprocessing (tested with Python 3.13 and these versions)
+# Tested with Python 3.13 and these versions
+# Data pipeline and preprocessing
 pandas>=3.1
 numpy>=2.5
 scikit-learn>=1.9
@@ -13,6 +14,6 @@ seaborn>=0.13
 jupyter>=1.1
 nbconvert>=7.17
 
-# Modeling (later project stages)
-xgboost
-shap
+# Modeling and interpretation (macOS: XGBoost also needs `brew install libomp`)
+xgboost>=3.4
+shap>=0.54
